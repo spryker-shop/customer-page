@@ -495,6 +495,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\PreRegistrationCustomerTransferExpanderPluginInterface>
      */
     protected function getPreRegistrationCustomerTransferExpanderPlugins(): array
@@ -512,6 +514,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\CustomerRedirectStrategyPluginInterface>
      */
     protected function getAfterLoginCustomerRedirectPlugins(): array
@@ -520,6 +524,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<string>
      */
     protected function getCustomerOrderListWidgetPlugins(): array
@@ -528,6 +534,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<string>
      */
     protected function getCustomerOrderViewWidgetPlugins(): array
@@ -536,6 +544,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<string>
      */
     protected function getCustomerMenuItemWidgetPlugins(): array
@@ -544,6 +554,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<string>
      */
     protected function getCustomerOverviewWidgetPlugins(): array
@@ -561,6 +573,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\AfterCustomerAuthenticationSuccessPluginInterface>
      */
     protected function getAfterCustomerAuthenticationSuccessPlugins(): array
@@ -578,6 +592,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\PreAuthUserCheckPluginInterface>
      */
     protected function getPreAuthUserCheckPlugins(): array
@@ -622,6 +638,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\CheckoutAddressStepPreGroupItemsByShipmentPluginInterface>
      */
     protected function getCheckoutAddressStepPreGroupItemsByShipmentPlugins(): array
@@ -648,6 +666,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\OrderSearchFormExpanderPluginInterface>
      */
     protected function getOrderSearchFormExpanderPlugins(): array
@@ -656,6 +676,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\OrderSearchFormHandlerPluginInterface>
      */
     protected function getOrderSearchFormHandlerPlugins(): array
@@ -709,6 +731,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return list<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\CheckoutAddressCollectionFormExpanderPluginInterface>
      */
     protected function getCheckoutAddressCollectionFormExpanderPlugins(): array
@@ -726,6 +750,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return list<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\CheckoutMultiShippingAddressesFormExpanderPluginInterface>
      */
     protected function getCheckoutMultiShippingAddressesFormExpanderPlugins(): array
@@ -743,6 +769,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\AuthenticationHandlerPluginInterface>
      */
     protected function getCustomerAuthenticationHandlerPlugins(): array
@@ -785,6 +813,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\OauthCustomerClientStrategyPluginInterface>
      */
     protected function getOauthCustomerClientStrategyPlugins(): array
@@ -802,6 +832,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\CustomerAuthenticationLinkPluginInterface>
      */
     protected function getCustomerAuthenticationLinkPlugins(): array
@@ -828,6 +860,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return list<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\CustomerLoginFormExpanderPluginInterface>
      */
     protected function getCustomerLoginFormExpanderPlugins(): array
