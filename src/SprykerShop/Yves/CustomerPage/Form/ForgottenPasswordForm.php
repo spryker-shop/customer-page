@@ -15,6 +15,7 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 
 /**
  * @method \SprykerShop\Yves\CustomerPage\CustomerPageConfig getConfig()
+ * @method \SprykerShop\Yves\CustomerPage\CustomerPageFactory getFactory()
  */
 class ForgottenPasswordForm extends AbstractType
 {
@@ -50,6 +51,19 @@ class ForgottenPasswordForm extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $this->addEmailField($builder);
+        $this->executeCustomerForgottenPasswordFormExpanderPlugins($builder, $options);
+    }
+
+    /**
+     * @param array<string, mixed> $options
+     */
+    protected function executeCustomerForgottenPasswordFormExpanderPlugins(FormBuilderInterface $builder, array $options): FormBuilderInterface
+    {
+        foreach ($this->getFactory()->getCustomerForgottenPasswordFormExpanderPlugins() as $customerForgottenPasswordFormExpanderPlugin) {
+            $builder = $customerForgottenPasswordFormExpanderPlugin->expand($builder, $options);
+        }
+
+        return $builder;
     }
 
     /**

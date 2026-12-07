@@ -786,4 +786,12 @@ class CustomerPageFactory extends AbstractFactory
     {
         return $this->getProvidedDependency(CustomerPageDependencyProvider::PLUGINS_CUSTOMER_LOGIN_FORM_EXPANDER);
     }
+
+    /**
+     * @return list<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\CustomerForgottenPasswordFormExpanderPluginInterface>
+     */
+    public function getCustomerForgottenPasswordFormExpanderPlugins(): array
+    {
+        return $this->getProvidedDependency(CustomerPageDependencyProvider::PLUGINS_CUSTOMER_FORGOTTEN_PASSWORD_FORM_EXPANDER);
+    }
 }

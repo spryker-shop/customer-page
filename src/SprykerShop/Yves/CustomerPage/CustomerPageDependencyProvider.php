@@ -249,6 +249,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
 
     public const string PLUGINS_CUSTOMER_LOGIN_FORM_EXPANDER = 'PLUGINS_CUSTOMER_LOGIN_FORM_EXPANDER';
 
+    public const string PLUGINS_CUSTOMER_FORGOTTEN_PASSWORD_FORM_EXPANDER = 'PLUGINS_CUSTOMER_FORGOTTEN_PASSWORD_FORM_EXPANDER';
+
     public function provideDependencies(Container $container): Container
     {
         $container = $this->addCustomerClient($container);
@@ -292,6 +294,7 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
         $container = $this->addCustomerAuthenticationLinkPlugins($container);
         $container = $this->addZedRequestClient($container);
         $container = $this->addCustomerLoginFormExpanderPlugins($container);
+        $container = $this->addCustomerForgottenPasswordFormExpanderPlugins($container);
 
         return $container;
     }
@@ -865,6 +868,25 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
      * @return list<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\CustomerLoginFormExpanderPluginInterface>
      */
     protected function getCustomerLoginFormExpanderPlugins(): array
+    {
+        return [];
+    }
+
+    protected function addCustomerForgottenPasswordFormExpanderPlugins(Container $container): Container
+    {
+        $container->set(static::PLUGINS_CUSTOMER_FORGOTTEN_PASSWORD_FORM_EXPANDER, function () {
+            return $this->getCustomerForgottenPasswordFormExpanderPlugins();
+        });
+
+        return $container;
+    }
+
+    /**
+     * @api
+     *
+     * @return list<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\CustomerForgottenPasswordFormExpanderPluginInterface>
+     */
+    protected function getCustomerForgottenPasswordFormExpanderPlugins(): array
     {
         return [];
     }

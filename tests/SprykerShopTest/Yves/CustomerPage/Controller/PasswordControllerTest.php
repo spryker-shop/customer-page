@@ -8,6 +8,7 @@
 namespace SprykerShopTest\Yves\CustomerPage\Controller;
 
 use Codeception\Test\Unit;
+use Generated\Shared\Transfer\CustomerErrorTransfer;
 use Generated\Shared\Transfer\CustomerResponseTransfer;
 use Psr\Log\LoggerInterface;
 use SprykerShop\Yves\CustomerPage\Controller\PasswordController;
@@ -29,6 +30,25 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class PasswordControllerTest extends Unit
 {
+    protected const string GLOSSARY_KEY_PASSWORD_RESET_REQUEST_LIMIT_REACHED = 'customer.password.recovery.limit_reached';
+
+    public function testForgottenPasswordActionShowsLimitReachedErrorAndNoSuccessMessageWhenPasswordResetRequestLimitIsReached(): void
+    {
+        // Arrange
+        $passwordController = $this->getPasswordControllerMockWithCustomerResponse(
+            (new CustomerResponseTransfer())
+                ->setIsSuccess(false)
+                ->addError((new CustomerErrorTransfer())->setMessage(static::GLOSSARY_KEY_PASSWORD_RESET_REQUEST_LIMIT_REACHED)),
+        );
+
+        // Assert
+        $passwordController->expects($this->once())->method('addErrorMessage')->with(static::GLOSSARY_KEY_PASSWORD_RESET_REQUEST_LIMIT_REACHED);
+        $passwordController->expects($this->never())->method('addSuccessMessage');
+
+        // Act
+        $passwordController->forgottenPasswordAction(new Request());
+    }
+
     public function testForgottenPasswordActionAddsPasswordResetRequestedAuditLog(): void
     {
         // Arrange
@@ -79,6 +99,22 @@ class PasswordControllerTest extends Unit
 
         // Act
         $passwordControllerMock->restorePasswordAction($request);
+    }
+
+    protected function getPasswordControllerMockWithCustomerResponse(CustomerResponseTransfer $customerResponseTransfer): PasswordController
+    {
+        $customerPageFactoryMock = $this->createMock(CustomerPageFactory::class);
+        $customerPageFactoryMock->method('createAuditLogger')->willReturn($this->createMock(AuditLogger::class));
+        $customerPageFactoryMock->method('createCustomerFormFactory')->willReturn($this->getFormFactoryMock());
+
+        $passwordControllerMock = $this->getMockBuilder(PasswordController::class)
+            ->onlyMethods(['getFactory', 'isPasswordResetBlocked', 'incrementPasswordResetBlocker', 'sendPasswordRestoreMail', 'addSuccessMessage', 'addErrorMessage'])
+            ->getMock();
+        $passwordControllerMock->method('getFactory')->willReturn($customerPageFactoryMock);
+        $passwordControllerMock->method('isPasswordResetBlocked')->willReturn(false);
+        $passwordControllerMock->method('sendPasswordRestoreMail')->willReturn($customerResponseTransfer);
+
+        return $passwordControllerMock;
     }
 
     protected function getPasswordControllerMock(string $expectedAuditLogMessage): PasswordController
