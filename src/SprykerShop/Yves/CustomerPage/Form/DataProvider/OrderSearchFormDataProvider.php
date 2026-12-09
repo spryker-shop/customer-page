@@ -9,6 +9,7 @@ namespace SprykerShop\Yves\CustomerPage\Form\DataProvider;
 
 use SprykerShop\Yves\CustomerPage\CustomerPageConfig;
 use SprykerShop\Yves\CustomerPage\Form\OrderSearchForm;
+use SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\OrderSearchTypeProviderPluginInterface;
 
 class OrderSearchFormDataProvider
 {
@@ -22,10 +23,22 @@ class OrderSearchFormDataProvider
      */
     protected $currentTimezone;
 
-    public function __construct(CustomerPageConfig $customerPageConfig, ?string $currentTimezone)
-    {
+    /**
+     * @var array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\OrderSearchTypeProviderPluginInterface>
+     */
+    protected array $orderSearchTypeProviderPlugins;
+
+    /**
+     * @param array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\OrderSearchTypeProviderPluginInterface> $orderSearchTypeProviderPlugins
+     */
+    public function __construct(
+        CustomerPageConfig $customerPageConfig,
+        ?string $currentTimezone,
+        array $orderSearchTypeProviderPlugins = []
+    ) {
         $this->customerPageConfig = $customerPageConfig;
         $this->currentTimezone = $currentTimezone;
+        $this->orderSearchTypeProviderPlugins = $orderSearchTypeProviderPlugins;
     }
 
     /**
@@ -39,12 +52,42 @@ class OrderSearchFormDataProvider
         ];
     }
 
+    /**
+     * @return array<string, string> Search types indexed by the glossary key of their label.
+     */
     protected function getOrderSearchTypes(): array
     {
         $searchTypes = [];
 
         foreach ($this->customerPageConfig->getOrderSearchTypes() as $searchType) {
             $searchTypes[$this->generateSearchTypeGlossaryKey($searchType)] = $searchType;
+        }
+
+        foreach ($this->orderSearchTypeProviderPlugins as $orderSearchTypeProviderPlugin) {
+            $searchTypes = $this->addSearchTypesOfPlugin($searchTypes, $orderSearchTypeProviderPlugin);
+        }
+
+        return $searchTypes;
+    }
+
+    /**
+     * @param array<string, string> $searchTypes Search types indexed by the glossary key of their label.
+     *
+     * @return array<string, string> Search types indexed by the glossary key of their label.
+     */
+    protected function addSearchTypesOfPlugin(
+        array $searchTypes,
+        OrderSearchTypeProviderPluginInterface $orderSearchTypeProviderPlugin
+    ): array {
+        foreach ($orderSearchTypeProviderPlugin->getSearchTypeGlossaryKeysIndexedBySearchType() as $searchType => $glossaryKey) {
+            $isSearchTypeAlreadyOffered = in_array($searchType, $searchTypes, true);
+            $isGlossaryKeyAlreadyUsed = array_key_exists($glossaryKey, $searchTypes);
+
+            if ($isSearchTypeAlreadyOffered || $isGlossaryKeyAlreadyUsed) {
+                continue;
+            }
+
+            $searchTypes[$glossaryKey] = $searchType;
         }
 
         return $searchTypes;

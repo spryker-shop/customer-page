@@ -35,6 +35,11 @@
                     <div class="col col--sm-12 col--md-6 col--middle">
                         {{ block('name') }}
                         {{ block('sku') }}
+                        {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
+                            data: {
+                                customerItemNumber: data.product.customerItemNumber,
+                            },
+                        } only %}
                     </div>
                     <div class="col col--sm-4 col--md-2 col--middle text-right">
                         {% set price = (embed.priceMode == priceModeGross) ?

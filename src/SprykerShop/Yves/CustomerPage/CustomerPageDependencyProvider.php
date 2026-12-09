@@ -179,6 +179,8 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const PLUGINS_ORDER_SEARCH_FORM_HANDLER = 'PLUGINS_ORDER_SEARCH_FORM_HANDLER';
 
+    public const string PLUGINS_ORDER_SEARCH_TYPE_PROVIDER = 'PLUGINS_ORDER_SEARCH_TYPE_PROVIDER';
+
     /**
      * @uses \Spryker\Yves\Messenger\Plugin\Application\FlashMessengerApplicationPlugin::SERVICE_FLASH_MESSENGER
      *
@@ -282,6 +284,7 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
         $container = $this->addCheckoutAddressStepPreGroupItemsByShipmentPlugins($container);
         $container = $this->addOrderSearchFormExpanderPlugins($container);
         $container = $this->addOrderSearchFormHandlerPlugins($container);
+        $container = $this->addOrderSearchTypeProviderPlugins($container);
         $container = $this->addCurrentTimezone($container);
         $container = $this->addPreAuthUserCheckPlugins($container);
         $container = $this->addCheckoutAddressCollectionFormExpanderPlugins($container);
@@ -666,6 +669,25 @@ class CustomerPageDependencyProvider extends AbstractBundleDependencyProvider
         });
 
         return $container;
+    }
+
+    protected function addOrderSearchTypeProviderPlugins(Container $container): Container
+    {
+        $container->set(static::PLUGINS_ORDER_SEARCH_TYPE_PROVIDER, function () {
+            return $this->getOrderSearchTypeProviderPlugins();
+        });
+
+        return $container;
+    }
+
+    /**
+     * @api
+     *
+     * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\OrderSearchTypeProviderPluginInterface>
+     */
+    protected function getOrderSearchTypeProviderPlugins(): array
+    {
+        return [];
     }
 
     /**

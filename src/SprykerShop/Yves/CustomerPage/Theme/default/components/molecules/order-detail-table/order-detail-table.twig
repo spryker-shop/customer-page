@@ -93,6 +93,12 @@
                                     <strong class="col col--sm-3 text-right">{{ concreteItem.sumSubtotalAggregation | money(true, data.currencyIsoCode) }}</strong>
                                 </div>
 
+                                {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
+                                    data: {
+                                        customerItemNumber: concreteItem.customerItemNumber,
+                                    },
+                                } only %}
+
                                 <p>{{ 'customer.order.item_quantity' | trans }}: {{ concreteItem.quantity | executeFilterIfExists('formatInt', app.locale) }}</p>
 
                                 {% include molecule('order-detail-item-details', 'CustomerPage') ignore missing with {
@@ -116,6 +122,12 @@
                                                 {% for bundledItem in item.bundleItems %}
                                                     <li>
                                                         &nbsp; - {{ bundledItem.quantity | executeFilterIfExists('formatInt', app.locale) }} x {{ bundledItem.name }}
+                                                        {% include molecule('customer-item-number', 'ProductExperienceManagement') ignore missing with {
+                                                            data: {
+                                                                customerItemNumber: bundledItem.customerItemNumber,
+                                                            },
+                                                        } only %}
+
                                                         {% include molecule('order-detail-item-details', 'CustomerPage') ignore missing with {
                                                             data: {
                                                                 orderItem: bundledItem,

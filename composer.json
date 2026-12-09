@@ -6,7 +6,7 @@
     "require": {
         "php": ">=8.3",
         "spryker-shop/checkout-page-extension": "^1.0.0",
-        "spryker-shop/customer-page-extension": "^1.11.0",
+        "spryker-shop/customer-page-extension": "^1.12.0",
         "spryker-shop/shop-application": "^1.0.0",
         "spryker-shop/shop-ui": "^1.101.0 || ^2.0.0",
         "spryker/application": "^3.8.0",
@@ -38,6 +38,7 @@
         "spryker/zed-request": "^3.4.0"
     },
     "require-dev": {
+        "spryker-feature/product-experience-management": "*",
         "spryker-feature/purchasing-control": "*",
         "spryker-shop/business-on-behalf-widget": "*",
         "spryker-shop/cart-note-widget": "*",
@@ -67,6 +68,7 @@
         "spryker-shop/sales-configurable-bundle-widget": "Add the module if you want to use OrderItemsConfiguredBundleWidget.",
         "spryker-shop/sales-product-configuration-widget": "Add the module if you want to use ProductConfigurationOrderItemDisplayWidget.",
         "spryker-shop/sales-return-page": "Add the module if you want to use return-create-link molecule.",
+        "spryker-feature/product-experience-management": "If you want to show the customer item number of the buyer on the order items.",
         "spryker-feature/purchasing-control": "Add the module if you want to display cost center and budget information on the order detail page and to enable cost center and budget filters on the order history page.",
         "spryker-shop/sales-service-point-widget": "Add the module if you want to display the service point related information.",
         "spryker/config": "Use this module when using plugins that need Config dependencies.",

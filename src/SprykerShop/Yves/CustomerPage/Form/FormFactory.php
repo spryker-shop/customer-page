@@ -121,6 +121,7 @@ class FormFactory extends AbstractFactory
         return new OrderSearchFormDataProvider(
             $this->getConfig(),
             $this->getCurrentTimezone(),
+            $this->getOrderSearchTypeProviderPlugins(),
         );
     }
 
@@ -143,6 +144,14 @@ class FormFactory extends AbstractFactory
     public function getOrderSearchFormExpanderPlugins(): array
     {
         return $this->getProvidedDependency(CustomerPageDependencyProvider::PLUGINS_ORDER_SEARCH_FORM_EXPANDER);
+    }
+
+    /**
+     * @return array<\SprykerShop\Yves\CustomerPageExtension\Dependency\Plugin\OrderSearchTypeProviderPluginInterface>
+     */
+    public function getOrderSearchTypeProviderPlugins(): array
+    {
+        return $this->getProvidedDependency(CustomerPageDependencyProvider::PLUGINS_ORDER_SEARCH_TYPE_PROVIDER);
     }
 
     public function getCurrentTimezone(): ?string
